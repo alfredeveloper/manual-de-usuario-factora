@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Factora · Manual de uso</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 20mm 18mm 20mm 18mm;
+        @bottom-center {
+          content: 'Factora · Manual de uso  ·  Página ' counter(page);
+          font-size: 8.5pt;
+          color: #6b7280;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        font-size: 10.5pt;
+        line-height: 1.5;
+        color: #1f2937;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #0f3d5e;
+        line-height: 1.25;
+      }
+      h1 {
+        font-size: 19pt;
+        margin: 0 0 6pt 0;
+        padding-bottom: 6pt;
+        border-bottom: 2px solid #0f3d5e;
+        page-break-after: avoid;
+      }
+      h2 {
+        font-size: 13.5pt;
+        margin: 16pt 0 6pt 0;
+        page-break-after: avoid;
+      }
+      h3 {
+        font-size: 11pt;
+        margin: 12pt 0 4pt 0;
+        page-break-after: avoid;
+      }
+      p {
+        margin: 5pt 0;
+      }
+      ol,
+      ul {
+        margin: 4pt 0 6pt 0;
+        padding-left: 20pt;
+      }
+      li {
+        margin: 2pt 0;
+      }
+      section.capitulo {
+        page-break-before: always;
+      }
+      section.capitulo:first-of-type {
+        page-break-before: auto;
+      }
+
+      /* Portada */
+      .portada {
+        height: 230mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .portada .marca {
+        font-size: 36pt;
+        font-weight: bold;
+        color: #0f3d5e;
+        letter-spacing: 0.5pt;
+      }
+      .portada .subtitulo {
+        font-size: 16pt;
+        color: #374151;
+        margin-top: 4pt;
+      }
+      .portada .franja {
+        height: 6px;
+        background: #0f3d5e;
+        margin: 18pt 0;
+        width: 120pt;
+      }
+      .portada .datos {
+        font-size: 10.5pt;
+        color: #4b5563;
+      }
+
+      /* Cajas de aviso */
+      .nota,
+      .consejo,
+      .cuidado {
+        border-radius: 4pt;
+        padding: 7pt 10pt;
+        margin: 8pt 0;
+        page-break-inside: avoid;
+        font-size: 10pt;
+      }
+      .nota {
+        background: #eef6fb;
+        border-left: 4px solid #2b7bb9;
+      }
+      .consejo {
+        background: #effaf3;
+        border-left: 4px solid #2e8b57;
+      }
+      .cuidado {
+        background: #fdf3e7;
+        border-left: 4px solid #d97706;
+      }
+      .nota strong,
+      .consejo strong,
+      .cuidado strong {
+        display: block;
+        margin-bottom: 2pt;
+      }
+
+      /* Pasos */
+      .pasos {
+        counter-reset: paso;
+        list-style: none;
+        padding-left: 0;
+      }
+      .pasos > li {
+        counter-increment: paso;
+        position: relative;
+        padding-left: 30pt;
+        margin: 6pt 0;
+        min-height: 20pt;
+        page-break-inside: avoid;
+      }
+      .pasos > li::before {
+        content: counter(paso);
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 20pt;
+        height: 20pt;
+        line-height: 20pt;
+        text-align: center;
+        border-radius: 50%;
+        background: #0f3d5e;
+        color: #fff;
+        font-weight: bold;
+        font-size: 9.5pt;
+      }
+
+      /* Tablas */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 6pt 0 10pt 0;
+        font-size: 9.5pt;
+        page-break-inside: auto;
+      }
+      tr {
+        page-break-inside: avoid;
+      }
+      th,
+      td {
+        border: 1px solid #d1d5db;
+        padding: 5pt 7pt;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #0f3d5e;
+        color: #fff;
+        font-weight: bold;
+      }
+      tbody tr:nth-child(even) td {
+        background: #f5f7fa;
+      }
+      td.estado {
+        white-space: nowrap;
+        font-weight: bold;
+      }
+
+      /* Etiquetas que se ven en la pantalla */
+      .boton {
+        display: inline-block;
+        background: #0f3d5e;
+        color: #fff;
+        padding: 0 6pt;
+        border-radius: 3pt;
+        font-weight: bold;
+        font-size: 9.5pt;
+        white-space: nowrap;
+      }
+      .boton.sec {
+        background: #e5e7eb;
+        color: #1f2937;
+      }
+      .campo-ui {
+        font-weight: bold;
+        color: #0f3d5e;
+      }
+      .ruta {
+        font-family: Menlo, Consolas, monospace;
+        font-size: 9pt;
+        background: #f3f4f6;
+        padding: 0 3pt;
+        border-radius: 2pt;
+      }
+      .sin-salto {
+        page-break-inside: avoid;
+      }
+      .indice li {
+        margin: 3pt 0;
+        font-size: 10.5pt;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PORTADA -->
+    <section class="portada">
+      <div class="marca">Factora</div>
+      <div class="franja"></div>
+      <div class="subtitulo">Manual de uso</div>
+      <p class="datos" style="margin-top: 14pt">
+        Para el personal del estudio contable: administradores, contadores y
+        asistentes.<br />
+        Cómo ingresar, registrar clientes, traer sus comprobantes desde SUNAT y
+        revisarlos.
+      </p>
+      <p class="datos" style="margin-top: 60pt">
+        Versión 1.0 · Diciembre de 2026
+      </p>
+    </section>
+
+    <!-- ÍNDICE -->
+    <section class="capitulo">
+      <h1>Contenido</h1>
+      <ol class="indice">
+        <li>¿Qué es Factora?</li>
+        <li>Antes de empezar: ingresar, salir y tus permisos</li>
+        <li>Clientes</li>
+        <li>Sincronizar comprobantes desde SIRE</li>
+        <li>Comprobantes</li>
+        <li>Usuarios (solo administradores)</li>
+        <li>Problemas comunes</li>
+        <li>Glosario</li>
+      </ol>
+
+      <div class="nota" style="margin-top: 18pt">
+        <strong>Cómo leer este manual</strong>
+        Los nombres de botones, menús y campos aparecen tal como los ves en la
+        pantalla. Cuando veas <span class="boton">Un botón</span>, es un botón
+        que puedes pulsar. Las palabras en
+        <span class="campo-ui">negrita azul</span> son campos o títulos de la
+        pantalla.
+      </div>
+    </section>
+
+    <!-- 1 -->
+    <section class="capitulo">
+      <h1>1. ¿Qué es Factora?</h1>
+      <p>
+        Factora es el lugar donde el estudio contable revisa los
+        <strong>comprobantes electrónicos</strong>
+        (facturas, boletas, notas de crédito y notas de débito) de cada empresa
+        cliente. Los comprobantes son los documentos que las empresas emiten o
+        reciben, y que SUNAT registra.
+      </p>
+      <p>Con Factora puedes:</p>
+      <ul>
+        <li>
+          Guardar la lista de empresas clientes y sus datos de conexión con
+          SUNAT.
+        </li>
+        <li>
+          Traer desde SUNAT las ventas y compras de un mes (un
+          <em>periodo</em>).
+        </li>
+        <li>
+          Buscar, filtrar y revisar los comprobantes, y ver si SUNAT los acepta
+          o los anula.
+        </li>
+        <li>
+          Descargar los archivos de cada comprobante y exportar listas a Excel.
+        </li>
+      </ul>
+
+      <div class="cuidado">
+        <strong>Importante</strong>
+        Factora solo <strong>lee</strong> la información de SUNAT. Nunca acepta,
+        modifica ni envía comprobantes por ti. Si un comprobante deja de
+        aparecer en SUNAT, no se borra: se marca como
+        <em>No figura en SIRE</em>.
+      </div>
+
+      <h2>Palabras que verás</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%">Palabra</th>
+            <th>Qué significa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cliente</strong></td>
+            <td>La empresa del estudio cuyos comprobantes revisas.</td>
+          </tr>
+          <tr>
+            <td><strong>Periodo</strong></td>
+            <td>Un mes, por ejemplo <em>10/2026</em> (octubre de 2026).</td>
+          </tr>
+          <tr>
+            <td><strong>SIRE</strong></td>
+            <td>
+              El sistema de SUNAT donde están las propuestas de ventas y compras
+              de cada mes.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Credenciales SUNAT</strong></td>
+            <td>
+              Los datos con los que Factora entra a SUNAT en nombre del cliente.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 2 -->
+    <section class="capitulo">
+      <h1>2. Antes de empezar</h1>
+
+      <h2>2.1 Ingresar</h2>
+      <ol class="pasos">
+        <li>
+          Abre Factora en el navegador. La dirección te la dará el administrador
+          del sistema.
+        </li>
+        <li>
+          Escribe tu <span class="campo-ui">Email</span> y tu
+          <span class="campo-ui">Contraseña</span>. Si quieres ver lo que
+          escribes, pulsa el ícono del ojo.
+        </li>
+        <li>Pulsa <span class="boton">Ingresar</span>.</li>
+      </ol>
+      <p>
+        Al entrar verás la lista de <strong>Clientes</strong>. Si el sistema te
+        pide ingresar de nuevo, es porque tu sesión terminó: vuelve a escribir
+        tu email y contraseña.
+      </p>
+
+      <div class="consejo">
+        <strong>Consejo</strong>
+        Si olvidaste tu contraseña, pide al administrador del sistema que te
+        asigne una nueva. Esa función no aparece en la pantalla de ingreso.
+      </div>
+
+      <h2>2.2 Salir</h2>
+      <p>
+        En la parte superior derecha, pulsa
+        <span class="boton sec">Salir</span>. Hazlo siempre que uses una
+        computadora compartida.
+      </p>
+
+      <h2>2.3 Tu rol: qué puedes hacer</h2>
+      <p>
+        Cada persona tiene un <strong>rol</strong> que decide qué pantallas y
+        botones usa. El rol aparece junto a tu nombre, en la parte superior
+        derecha.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 20%">Rol</th>
+            <th>Qué puede hacer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Administrador</strong></td>
+            <td>
+              Todo. Además, administra los <strong>usuarios</strong> y puede
+              <strong>desactivar</strong> clientes.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Contador</strong></td>
+            <td>
+              Crear clientes, editar sus datos y credenciales, probar la
+              conexión con SUNAT, sincronizar comprobantes, pedir de nuevo CDR o
+              XML, y revisar y descargar todo.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Asistente</strong></td>
+            <td>
+              Ver los clientes y sus comprobantes, descargar CDR y XML, y
+              exportar a Excel. No puede crear clientes, cambiar credenciales ni
+              sincronizar.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>2.4 El menú principal</h2>
+      <p>En la parte superior de la pantalla están los accesos principales:</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">Opción</th>
+            <th>Para qué sirve</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="boton sec">Clientes</span></td>
+            <td>Lista de empresas, con sus datos y su conexión con SUNAT.</td>
+          </tr>
+          <tr>
+            <td><span class="boton sec">Comprobantes</span></td>
+            <td>
+              Todos los comprobantes de todos los clientes, o de uno solo.
+            </td>
+          </tr>
+          <tr>
+            <td><span class="boton sec">Usuarios</span></td>
+            <td>
+              Solo para administradores: las cuentas de quienes usan Factora.
+            </td>
+          </tr>
+          <tr>
+            <td><span class="boton sec">Salir</span></td>
+            <td>Cierra tu sesión.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Al pulsar el logo <strong>Factora</strong>, vuelves a la lista de
+        Clientes.
+      </p>
+    </section>
+
+    <!-- 3 -->
+    <section class="capitulo">
+      <h1>3. Clientes</h1>
+      <p>
+        La pantalla <strong>Clientes</strong> muestra una lista de las empresas
+        del estudio. Cada fila tiene el RUC, la razón social, el estado del
+        cliente, el estado de sus credenciales SUNAT y la fecha de la última
+        prueba de conexión.
+      </p>
+
+      <h2>3.1 Buscar y filtrar clientes</h2>
+      <ul>
+        <li>
+          Haz clic en el título de una columna (<strong>RUC</strong>,
+          <strong>Razón social</strong> o <strong>Última prueba</strong>) para
+          ordenar la lista.
+        </li>
+        <li>
+          Usa <span class="campo-ui">Estado del cliente</span> o
+          <span class="campo-ui">Credenciales SUNAT</span> para ver solo los
+          clientes de cierto tipo.
+        </li>
+        <li>
+          Arriba a la derecha de los filtros aparece cuántos clientes se
+          muestran. Si ningún cliente coincide, pulsa
+          <span class="boton sec">Limpiar filtros</span>.
+        </li>
+        <li>Pulsa el nombre de un cliente para abrir su ficha.</li>
+      </ul>
+
+      <h2>3.2 Crear un cliente</h2>
+      <p class="ruta">Clientes → Nuevo cliente</p>
+      <p>Solo pueden crear clientes el Administrador y el Contador.</p>
+      <ol class="pasos">
+        <li>Pulsa <span class="boton">Nuevo cliente</span>.</li>
+        <li>
+          En <span class="campo-ui">RUC</span>, escribe los 11 números del RUC
+          de la empresa. El RUC debe empezar con
+          <strong>10, 15, 16, 17 o 20</strong>.
+        </li>
+        <li>
+          En <span class="campo-ui">Razón social</span>, escribe el nombre
+          <strong>tal como figura en SUNAT</strong>.
+        </li>
+        <li>Pulsa <span class="boton">Crear cliente</span>.</li>
+      </ol>
+      <div class="nota">
+        <strong>Y después</strong>
+        El cliente queda creado, pero todavía no tiene credenciales SUNAT. Sigue
+        con la sección 3.3 para registrarlas antes de sincronizar sus
+        comprobantes.
+      </div>
+
+      <h2>3.3 Registrar las credenciales SUNAT</h2>
+      <p class="ruta">Clientes → (elige el cliente) → Credenciales SUNAT</p>
+      <p>
+        Las credenciales son los datos que Factora necesita para entrar a SUNAT
+        en nombre de la empresa. Se guardan cifradas: nadie las vuelve a ver
+        completas en pantalla. Por eso, al mostrarse, aparecen como
+        <em>••• guardados</em>.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%">Campo</th>
+            <th>Qué poner</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="campo-ui">Usuario SOL secundario</span></td>
+            <td>
+              El usuario de SOL que se usa para SIRE. Va
+              <strong>sin el RUC</strong>, de 1 a 8 letras o números. Factora lo
+              escribe en mayúsculas.
+            </td>
+          </tr>
+          <tr>
+            <td><span class="campo-ui">Clave SOL</span></td>
+            <td>La clave de ese usuario SOL. Es obligatoria la primera vez.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="campo-ui">Client ID</span> y
+              <span class="campo-ui">Client secret</span> (SIRE y Validez)
+            </td>
+            <td>
+              Los datos de conexión de cada servicio de SUNAT (SIRE y Validez de
+              comprobantes). Son dos pares: uno para SIRE y otro para Validez.
+              Pídelos a quien administra las credenciales del estudio.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <ol class="pasos">
+        <li>Completa todos los campos.</li>
+        <li>Pulsa <span class="boton">Guardar credenciales</span>.</li>
+        <li>
+          Pulsa <span class="boton">Probar conexión</span> (sección siguiente).
+        </li>
+      </ol>
+      <div class="consejo">
+        <strong>Cambiar una credencial</strong>
+        Para cambiar solo una parte, escribe lo nuevo y deja
+        <strong>vacíos</strong> los demás campos (verás el aviso
+        <em>Déjala vacía para conservar la guardada</em>). Si cambias la clave
+        SOL en SUNAT, vuelve a guardarla en Factora y prueba la conexión otra
+        vez.
+      </div>
+
+      <h2>3.4 Probar la conexión con SUNAT</h2>
+      <p>
+        <span class="boton sec">Probar conexión</span> comprueba que SUNAT
+        acepta las credenciales guardadas. Tarda hasta 15 segundos. Puedes
+        hacerlo hasta <strong>5 veces cada 10 minutos</strong> por cliente. La
+        fecha de la última prueba queda registrada.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">Estado que ves</th>
+            <th>Qué significa y qué hacer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="estado">Sin credenciales</td>
+            <td>Todavía no las guardaste. Completa la sección 3.3.</td>
+          </tr>
+          <tr>
+            <td class="estado">Pendiente</td>
+            <td>
+              Están guardadas, pero aún no se probaron. Pulsa
+              <em>Probar conexión</em>.
+            </td>
+          </tr>
+          <tr>
+            <td class="estado">Válidas</td>
+            <td>SUNAT las aceptó. Ya puedes sincronizar este cliente.</td>
+          </tr>
+          <tr>
+            <td class="estado">Inválidas</td>
+            <td>
+              SUNAT las rechazó. Revisa el usuario SOL, la clave SOL y los
+              client ID y secret. Si todo es correcto, revisa que el usuario SOL
+              tenga asignados los perfiles de SIRE (Registro de Ventas y
+              Registro de Compras) en SOL.
+            </td>
+          </tr>
+          <tr>
+            <td class="estado">Error SUNAT</td>
+            <td>
+              SUNAT no respondió (demora o falla de servicio). No se sabe si las
+              credenciales son correctas. Intenta más tarde.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3.5 Cambiar la razón social</h2>
+      <p>
+        En la ficha del cliente, pulsa el ícono de <strong>lápiz</strong> junto
+        al nombre, cambia el texto y pulsa el ícono de
+        <strong>visto</strong> para guardar. El botón <strong>✕</strong> cancela
+        el cambio.
+      </p>
+
+      <h2>3.6 Desactivar un cliente (solo administradores)</h2>
+      <div class="cuidado">
+        <strong>Cuidado</strong>
+        Al desactivar un cliente,
+        <strong>sus credenciales SUNAT se borran</strong> y la ficha ya no se
+        puede modificar. Antes de hacerlo, confirma con el administrador del
+        sistema que es lo correcto.
+      </div>
+      <p>
+        En la ficha del cliente, pulsa <span class="boton">Desactivar</span> y
+        confirma. Un cliente inactivo sigue apareciendo en la lista, con el
+        estado <em>Inactivo</em>.
+      </p>
+    </section>
+
+    <!-- 4 -->
+    <section class="capitulo">
+      <h1>4. Sincronizar comprobantes desde SIRE</h1>
+      <p>
+        <strong>Sincronizar</strong> significa traer desde SUNAT la propuesta de
+        ventas y compras de un periodo y guardarla en Factora. Es el paso que
+        llena la lista de comprobantes de un cliente.
+      </p>
+
+      <div class="nota">
+        <strong>Antes de sincronizar</strong>
+        El cliente debe tener las credenciales <strong>Válidas</strong> (sección
+        3.4). Si no lo están, el botón <em>Sincronizar</em> aparece
+        deshabilitado y la pantalla te lo recuerda.
+      </div>
+
+      <h2>4.1 Paso a paso</h2>
+      <p class="ruta">Clientes → (elige el cliente) → Sincronización</p>
+      <ol class="pasos">
+        <li>
+          En <span class="campo-ui">Periodo</span>, pulsa el calendario y elige
+          el mes y el año a sincronizar. No se pueden elegir meses futuros.
+        </li>
+        <li>Pulsa <span class="boton">Sincronizar</span>.</li>
+        <li>
+          Factora trae <strong>ventas y compras</strong> de ese periodo. Puedes
+          seguir trabajando: la lista se actualiza sola cada 5 segundos mientras
+          haya una sincronización en curso.
+        </li>
+        <li>
+          Cuando el estado sea <em>Completada</em>, revisa los comprobantes
+          desde el resumen del periodo o desde la sección
+          <strong>Comprobantes</strong>.
+        </li>
+      </ol>
+      <p>
+        Mientras una sincronización de ese periodo está en curso, verás el aviso
+        <em>Ya hay una sincronización en curso para este periodo</em>. No hace
+        falta repetirla.
+      </p>
+      <div class="consejo">
+        <strong>Lo que puede tardar</strong>
+        Según la cantidad de comprobantes y la respuesta de SUNAT, una
+        sincronización puede tardar varios minutos. Si la mantienes en estado
+        <em>En cola</em> por mucho tiempo, avisa al equipo técnico (ver sección
+        7).
+      </div>
+
+      <h2>4.2 Estados de la sincronización</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">Estado</th>
+            <th>Qué significa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="estado">En cola</td>
+            <td>Está esperando su turno para ser atendida.</td>
+          </tr>
+          <tr>
+            <td class="estado">En proceso</td>
+            <td>Factora está consultando a SUNAT.</td>
+          </tr>
+          <tr>
+            <td class="estado">Completada</td>
+            <td>Los comprobantes del periodo están al día.</td>
+          </tr>
+          <tr>
+            <td class="estado">Error</td>
+            <td>
+              No terminó. El texto debajo del estado explica el motivo. Corrige
+              lo que indique y vuelve a sincronizar.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        El <strong>Historial</strong> muestra cada sincronización: periodo,
+        libro (Ventas o Compras), estado, filas leídas, <em>Nuevos</em>,
+        <em>Actualizados</em>, <em>No figuran</em>, la fecha y quién la pidió (o
+        <em>Automática</em>).
+      </p>
+      <p>
+        Si tu rol es Asistente, verás el historial, pero no el botón para
+        sincronizar.
+      </p>
+
+      <h2>4.3 Resumen del periodo</h2>
+      <p>
+        Después de sincronizar, aparece el
+        <strong>Resumen del periodo</strong> con cuatro números. Cada uno es un
+        enlace: al pulsarlo, abres la lista de comprobantes ya filtrada.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">Número</th>
+            <th>Qué cuenta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>comprobantes</strong></td>
+            <td>Todos los del periodo.</td>
+          </tr>
+          <tr>
+            <td><strong>anulados</strong></td>
+            <td>Los que SUNAT tiene como anulados.</td>
+          </tr>
+          <tr>
+            <td><strong>sin XML</strong></td>
+            <td>Los que todavía no tienen su archivo XML guardado.</td>
+          </tr>
+          <tr>
+            <td><strong>sin CDR</strong></td>
+            <td>Los que todavía no tienen su constancia (CDR) guardada.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>4.4 Consultar el estado de los comprobantes en SUNAT</h2>
+      <p>
+        <span class="boton sec">Consultar estado del periodo</span> pregunta a
+        SUNAT si cada comprobante del periodo sigue <em>aceptado</em>, está
+        <em>anulado</em> o <em>no existe</em>. Esta consulta se hace sola al
+        terminar cada sincronización, así que normalmente no necesitas usar este
+        botón. Úsalo si quieres revisar de nuevo un periodo en particular.
+        Requiere credenciales <strong>Válidas</strong>.
+      </p>
+
+      <h2>4.5 Obtener los XML que faltan</h2>
+      <p>
+        Si el resumen muestra comprobantes <em>sin XML</em>, aparece el botón
+        <span class="boton sec">Obtener XML faltantes</span>. Pídelo para traer
+        de una vez los archivos XML que faltan de ese periodo.
+      </p>
+      <div class="cuidado">
+        <strong>Consume créditos</strong>
+        Los XML se obtienen a través de json.pe, un servicio externo que cobra
+        créditos por cada archivo. Pídelos solo cuando los necesites.
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="capitulo">
+      <h1>5. Comprobantes</h1>
+      <p class="ruta">Menú: Comprobantes</p>
+      <p>
+        Aquí ves los comprobantes de <strong>todos los clientes</strong> o de
+        uno solo. Cada fila muestra el tipo, la serie y número, la fecha, la
+        contraparte, los montos y los estados.
+      </p>
+
+      <h2>5.1 Buscar y filtrar</h2>
+      <p>Todos los filtros se aplican al instante. Puedes combinarlos.</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%">Filtro</th>
+            <th>Para qué sirve</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="campo-ui">Cliente</span></td>
+            <td>
+              Muestra solo los comprobantes de una empresa. Puedes escribir su
+              nombre o su RUC para buscarla.
+            </td>
+          </tr>
+          <tr>
+            <td><span class="campo-ui">Periodo desde / hasta</span></td>
+            <td>Rango de meses. Elige el mes inicial y el final.</td>
+          </tr>
+          <tr>
+            <td><span class="campo-ui">Venta o compra</span></td>
+            <td>
+              <em>Venta</em> si el cliente emitió el comprobante;
+              <em>Compra</em> si lo recibió.
+            </td>
+          </tr>
+          <tr>
+            <td><span class="campo-ui">Tipo</span></td>
+            <td>Factura, boleta, nota de crédito, nota de débito, etc.</td>
+          </tr>
+          <tr>
+            <td><span class="campo-ui">Estado SUNAT</span></td>
+            <td>Aceptado, anulado, no existe, etc. (ver sección 5.5).</td>
+          </tr>
+          <tr>
+            <td><span class="campo-ui">CDR</span></td>
+            <td>Estado de la constancia de SUNAT (ver sección 5.5).</td>
+          </tr>
+          <tr>
+            <td><span class="campo-ui">Buscar</span></td>
+            <td>
+              Escribe la serie y número (por ejemplo <em>F001-123</em>), un RUC
+              o el nombre de la contraparte.
+            </td>
+          </tr>
+          <tr>
+            <td><span class="campo-ui">Solo "No figura en SIRE"</span></td>
+            <td>
+              Muestra los comprobantes que ya no aparecen en la propuesta de
+              SUNAT.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="campo-ui">Solo "Sin XML"</span> /
+              <span class="campo-ui">"Sin CDR"</span>
+            </td>
+            <td>
+              Muestra los comprobantes a los que todavía les falta ese archivo.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Si necesitas empezar de nuevo, pulsa
+        <span class="boton sec">Limpiar filtros</span>. Si eliges un
+        <em>Periodo desde</em> posterior al <em>Periodo hasta</em>, aparece un
+        aviso y debes corregirlo.
+      </p>
+
+      <h2>5.2 Totales</h2>
+      <p>
+        Sobre la tabla aparecen el número de <strong>comprobantes</strong> y la
+        suma de <strong>Base imponible</strong>, <strong>IGV</strong> y
+        <strong>Total</strong> de todo lo que muestran los filtros.
+      </p>
+      <div class="cuidado">
+        <strong>Ojo con las monedas</strong>
+        Los totales suman sin convertir monedas. Si hay comprobantes en soles y
+        en dólares, los totales mezclan ambos. Filtra por cliente y revisa la
+        columna <em>Moneda</em> del detalle antes de usar la cifra.
+      </div>
+
+      <h2>5.3 Exportar a Excel</h2>
+      <ol class="pasos">
+        <li>Aplica los filtros que necesites.</li>
+        <li>Pulsa <span class="boton sec">Exportar a Excel</span>.</li>
+        <li>
+          Se descarga un archivo con los comprobantes que muestran los filtros.
+        </li>
+      </ol>
+      <p>
+        Cada archivo puede tener hasta <strong>50 000 filas</strong>. El botón
+        aparece deshabilitado si no hay comprobantes.
+      </p>
+
+      <h2>5.4 Registro de compras</h2>
+      <p>
+        <span class="boton sec">Registro de compras</span> genera el Excel con
+        el registro de compras del estudio (con su plantilla) para el
+        <strong>cliente elegido</strong> en el filtro, y con los periodos que
+        tengas seleccionados.
+      </p>
+      <div class="nota">
+        <strong>Para usarlo</strong>
+        Primero elige <strong>un solo cliente</strong> en el filtro
+        <em>Cliente</em>. Si no lo eliges, el botón está deshabilitado.
+      </div>
+
+      <h2>5.5 Obtener el XML del rango</h2>
+      <p>
+        <span class="boton sec">Obtener XML del rango</span> pide los XML que
+        faltan de todos los periodos entre <em>Periodo desde</em> y
+        <em>Periodo hasta</em>, para <strong>un solo cliente</strong>. Los
+        archivos quedan guardados en Factora; sirven para el registro de compras
+        y se descargan comprobante por comprobante desde su detalle.
+      </p>
+      <div class="cuidado">
+        <strong>Consume créditos</strong>
+        Como en la sección 4.5, cada XML consume créditos de json.pe. Revisa el
+        rango antes de pedirlo.
+      </div>
+
+      <h2>5.6 Ver el detalle de un comprobante</h2>
+      <p>
+        Pulsa el número o la fila de un comprobante para abrir su detalle. Aquí
+        verás:
+      </p>
+      <ul>
+        <li>
+          <strong>Comprobante</strong>: cliente, operación (venta o compra),
+          tipo, serie y número, fecha de emisión y periodo.
+        </li>
+        <li>
+          <strong>Montos</strong>: moneda, tipo de cambio, base imponible, IGV y
+          total.
+        </li>
+        <li>
+          <strong>Emisor</strong> y <strong>Receptor</strong>: quién emitió el
+          comprobante y a quién.
+        </li>
+        <li>
+          <strong>SUNAT</strong>: el estado del comprobante y cuándo se consultó
+          por última vez.
+        </li>
+        <li>
+          <strong>CDR</strong>: la constancia que entrega SUNAT, con su código y
+          descripción.
+        </li>
+        <li><strong>XML</strong>: el archivo original del comprobante.</li>
+        <li>
+          <strong>SIRE</strong>: los datos tal como aparecen en la propuesta de
+          SUNAT.
+        </li>
+      </ul>
+      <p>
+        Desde el detalle puedes <span class="boton sec">Descargar CDR</span> y
+        <span class="boton sec">Descargar XML</span> cuando estén disponibles.
+        Todos los roles pueden descargarlos. Los Administradores y Contadores
+        pueden además <strong>pedir de nuevo</strong> un CDR o un XML que no
+        llegó, con el botón que aparece en cada sección.
+      </p>
+      <div class="nota">
+        <strong>Boletas de venta</strong>
+        Las boletas de venta no tienen XML descargable: el servicio de json.pe
+        no lo entrega.
+      </div>
+
+      <h2>5.7 Qué significan los estados</h2>
+      <h3>Estado SUNAT</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">Estado</th>
+            <th>Qué significa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="estado">No consultado</td>
+            <td>Todavía no se consultó su estado en SUNAT.</td>
+          </tr>
+          <tr>
+            <td class="estado">Aceptado</td>
+            <td>SUNAT lo tiene como válido.</td>
+          </tr>
+          <tr>
+            <td class="estado">Anulado</td>
+            <td>El emisor lo dio de baja en SUNAT.</td>
+          </tr>
+          <tr>
+            <td class="estado">Autorizado</td>
+            <td>Comprobante físico autorizado por SUNAT.</td>
+          </tr>
+          <tr>
+            <td class="estado">No autorizado</td>
+            <td>Comprobante físico no autorizado por SUNAT.</td>
+          </tr>
+          <tr>
+            <td class="estado">No existe</td>
+            <td>
+              SUNAT no tiene registrado este comprobante. Revisa con el emisor o
+              con el cliente.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Estado del CDR y del XML</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">Estado</th>
+            <th>Qué significa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="estado">Pendiente</td>
+            <td>
+              Todavía no se pidió. El CDR se pide cuando SUNAT confirma que el
+              comprobante está aceptado.
+            </td>
+          </tr>
+          <tr>
+            <td class="estado">Obtenido</td>
+            <td>Está guardado y se puede descargar.</td>
+          </tr>
+          <tr>
+            <td class="estado">No disponible</td>
+            <td>
+              SUNAT o json.pe respondieron, pero no entregan el archivo. Es
+              normal, por ejemplo, en las compras con CDR.
+            </td>
+          </tr>
+          <tr>
+            <td class="estado">No aplica</td>
+            <td>
+              Ese tipo de comprobante no tiene ese archivo. Los CDR existen solo
+              para las facturas y sus notas con serie que empieza con
+              <em>F</em>.
+            </td>
+          </tr>
+          <tr>
+            <td class="estado">Error</td>
+            <td>
+              No se pudo obtener tras varios intentos. Puedes pedirlo de nuevo.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>5.8 "No figura en SIRE"</h2>
+      <p>
+        Un comprobante aparece con la etiqueta <em>No figura en SIRE</em> cuando
+        ya no está en la propuesta de SUNAT de su periodo. Factora no lo borra:
+        conserva los datos de la última vez que sí figuró, con su fecha. Revisa
+        el comprobante con el cliente antes de tomar una decisión.
+      </p>
+    </section>
+
+    <!-- 6 -->
+    <section class="capitulo">
+      <h1>6. Usuarios (solo administradores)</h1>
+      <p class="ruta">Menú: Usuarios</p>
+      <p>
+        Aquí se administran las cuentas de quienes usan Factora. La tabla
+        muestra el nombre, el email, el rol, si la cuenta está <em>Activa</em> o
+        <em>Inactiva</em>, y la fecha de creación. Tu propia cuenta lleva la
+        etiqueta <em>Tú</em>.
+      </p>
+
+      <h2>6.1 Crear un usuario</h2>
+      <ol class="pasos">
+        <li>Pulsa <span class="boton">Nuevo usuario</span>.</li>
+        <li>
+          Completa <span class="campo-ui">Email</span>,
+          <span class="campo-ui">Nombre</span>,
+          <span class="campo-ui">Rol</span> y
+          <span class="campo-ui">Contraseña inicial</span>.
+        </li>
+        <li>Pulsa <span class="boton">Crear usuario</span>.</li>
+        <li>
+          Entrega el email y la contraseña inicial a la persona por un canal
+          seguro, y pídele que la cambie.
+        </li>
+      </ol>
+
+      <h2>6.2 Editar un usuario</h2>
+      <p>
+        Pulsa el ícono de <strong>lápiz</strong> de la fila, cambia lo que
+        necesites y pulsa <span class="boton">Guardar cambios</span>. No puedes
+        cambiar tu propio rol.
+      </p>
+
+      <h2>6.3 Activar o desactivar un usuario</h2>
+      <p>
+        El ícono de <strong>prohibido</strong> desactiva la cuenta: esa persona
+        ya no puede ingresar. El ícono de <strong>visto</strong> la vuelve a
+        activar. No puedes desactivar tu propia cuenta.
+      </p>
+    </section>
+
+    <!-- 7 -->
+    <section class="capitulo">
+      <h1>7. Problemas comunes</h1>
+      <p>
+        Si un problema no aparece aquí, anota lo que ves en pantalla y avisa al
+        administrador del sistema.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%">Lo que ves</th>
+            <th>Qué puede ser y qué hacer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>El botón <em>Sincronizar</em> está deshabilitado.</td>
+            <td>
+              Las credenciales no están <strong>Válidas</strong>, o ya hay una
+              sincronización en curso para ese periodo. Revisa la sección 3.4.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              La sincronización se queda en <em>En cola</em> mucho tiempo.
+            </td>
+            <td>
+              El proceso que atiende las sincronizaciones no está funcionando.
+              Avisa al equipo técnico; no hace falta que vuelvas a pedirla.
+            </td>
+          </tr>
+          <tr>
+            <td>Error: <em>rechazó el acceso a la propuesta</em>.</td>
+            <td>
+              SUNAT aceptó la conexión, pero el usuario SOL no tiene los
+              perfiles de SIRE. Quien administra la cuenta SOL del cliente debe
+              asignar los perfiles de Registro de Ventas y Registro de Compras.
+              Luego vuelve a probar la conexión y sincronizar.
+            </td>
+          </tr>
+          <tr>
+            <td>Las credenciales quedan en <em>Inválidas</em>.</td>
+            <td>
+              Revisa el usuario SOL (sin el RUC), la clave SOL y los client ID y
+              secret. Si cambiaste la clave en SUNAT, guárdala de nuevo.
+            </td>
+          </tr>
+          <tr>
+            <td>Las credenciales quedan en <em>Error SUNAT</em>.</td>
+            <td>
+              SUNAT no respondió. Espera unos minutos y vuelve a probar. Si
+              sigue igual, intenta más tarde.
+            </td>
+          </tr>
+          <tr>
+            <td>Un cliente tiene 0 comprobantes después de sincronizar.</td>
+            <td>
+              Revisa que el periodo sea el correcto y que el estado sea
+              <em>Completada</em>. Si el periodo no tuvo comprobantes en SUNAT,
+              es normal.
+            </td>
+          </tr>
+          <tr>
+            <td>Falta el XML de un comprobante.</td>
+            <td>
+              Revisa si es una boleta de venta (no tienen XML). Si no lo es,
+              pídelo de nuevo desde el detalle, o con
+              <em>Obtener XML faltantes</em>.
+            </td>
+          </tr>
+          <tr>
+            <td>El CDR dice <em>No disponible</em>.</td>
+            <td>
+              Es normal en algunas compras: SUNAT no entrega esa constancia. No
+              hace falta insistir.
+            </td>
+          </tr>
+          <tr>
+            <td>Me pidió ingresar de nuevo.</td>
+            <td>
+              Tu sesión terminó por seguridad. Escribe tu email y contraseña
+              otra vez.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 8 -->
+    <section class="capitulo">
+      <h1>8. Glosario</h1>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">Término</th>
+            <th>Significado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CDR</strong></td>
+            <td>
+              Constancia de recepción: el documento que entrega SUNAT al
+              confirmar que recibió un comprobante.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Client ID / Client secret</strong></td>
+            <td>
+              Dos datos que identifican y autorizan la conexión a un servicio de
+              SUNAT. Se piden al administrar las credenciales del estudio.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Comprobante</strong></td>
+            <td>
+              Documento electrónico de venta o compra: factura, boleta, nota de
+              crédito o nota de débito.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Credenciales SUNAT</strong></td>
+            <td>
+              Usuario SOL, clave SOL y los datos de conexión que usa Factora
+              para consultar a SUNAT en nombre de un cliente.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>IGV</strong></td>
+            <td>
+              Impuesto General a las Ventas. Es la parte del impuesto que
+              aparece en el comprobante.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>json.pe</strong></td>
+            <td>
+              Servicio externo que entrega los archivos XML de los comprobantes.
+              Cobra créditos por cada archivo.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Periodo</strong></td>
+            <td>
+              El mes al que pertenecen los comprobantes, en formato mm/aaaa.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Propuesta SIRE</strong></td>
+            <td>
+              La lista de comprobantes de ventas y compras que SUNAT prepara
+              cada mes para cada empresa.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>RUC</strong></td>
+            <td>
+              Número de identificación tributaria de una empresa: 11 dígitos.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>SOL</strong></td>
+            <td>
+              Clave Sol: el portal de SUNAT donde se administran los usuarios y
+              sus permisos.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>XML</strong></td>
+            <td>
+              Archivo digital original del comprobante, con todos sus datos.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </body>
+</html>
